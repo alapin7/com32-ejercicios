@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios Prácticos — Clase 1 · COM32 · IUB</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --iub-dark:    #121023;
+  --iub-yellow:  #FFDF2D;
+  --iub-blue:    #00ADE7;
+  --iub-green:   #3B9C6D;
+  --iub-orange:  #E39037;
+  --white:       #FFFFFF;
+  --off:         #F4F6FB;
+  --lgray:       #E2E8F0;
+  --dgray:       #2D3A4A;
+  --mgray:       #64748B;
+  --code-bg:     #0D1117;
+  --code-kw:     #79C0FF;
+  --code-str:    #A5D6A7;
+  --code-num:    #FFB86C;
+  --code-cmt:    #6A737D;
+  --code-fn:     #E5C07B;
+  --code-type:   #C678DD;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Sora', sans-serif; background: var(--off); color: var(--dgray); }
+
+/* ── HEADER ─────────────────────────────────── */
+.hdr { background: var(--iub-dark); position: sticky; top:0; z-index:200; box-shadow: 0 2px 24px rgba(18,16,35,.5); }
+.hdr-inner { max-width:980px; margin:0 auto; padding:.6rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.logo { display:flex; align-items:center; gap:9px; }
+.logo-sym { display:flex; flex-direction:column; }
+.logo-top-row { display:flex; align-items:center; gap:3px; }
+.l-dot { width:10px; height:10px; border-radius:50%; background:var(--iub-yellow); }
+.l-dash { width:14px; height:3px; background:var(--iub-yellow); border-radius:1px; }
+.l-b { font-size:28px; font-weight:800; color:var(--iub-yellow); line-height:1; font-family:'Sora',sans-serif; }
+.logo-words { font-size:7px; font-weight:600; color:var(--white); letter-spacing:.08em; line-height:1.5; }
+.hdr-right { text-align:right; }
+.hdr-mod { font-size:11px; font-weight:700; color:var(--iub-yellow); letter-spacing:.04em; }
+.hdr-sub { font-size:10px; color:rgba(255,255,255,.45); }
+.prog-bar { height:3px; background:rgba(255,255,255,.08); }
+.prog-fill { height:3px; background:linear-gradient(90deg, var(--iub-yellow), var(--iub-blue)); width:0; transition:width .2s; }
+
+/* ── HERO ─────────────────────────────────── */
+.hero { background:var(--iub-dark); padding:3rem 1.5rem 5rem; position:relative; overflow:hidden; }
+.hero::after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background: radial-gradient(ellipse 55% 45% at 15% 85%, rgba(0,173,231,.14) 0%, transparent 55%),
+              radial-gradient(ellipse 45% 55% at 85% 15%, rgba(255,223,45,.09) 0%, transparent 55%),
+              radial-gradient(ellipse 40% 40% at 50% 110%, rgba(59,156,109,.08) 0%, transparent 55%);
+}
+.hero-inner { max-width:980px; margin:0 auto; position:relative; z-index:1; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(255,223,45,.12); border:1px solid rgba(255,223,45,.25); padding:4px 14px; border-radius:20px; margin-bottom:1.25rem; }
+.hero-eyebrow span { font-size:10.5px; font-weight:700; color:var(--iub-yellow); letter-spacing:.06em; }
+.hero h1 { font-size:clamp(28px,5vw,44px); font-weight:800; color:var(--white); line-height:1.12; margin-bottom:.75rem; }
+.hero h1 em { color:var(--iub-yellow); font-style:normal; }
+.hero-desc { font-size:15px; color:rgba(255,255,255,.55); max-width:560px; line-height:1.65; margin-bottom:2rem; }
+.hero-chips { display:flex; gap:10px; flex-wrap:wrap; }
+.chip { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:6px 14px; border-radius:20px; }
+.chip-y { background:rgba(255,223,45,.15); color:var(--iub-yellow); border:1px solid rgba(255,223,45,.3); }
+.chip-b { background:rgba(0,173,231,.15); color:var(--iub-blue); border:1px solid rgba(0,173,231,.3); }
+.chip-g { background:rgba(59,156,109,.15); color:#5BC89A; border:1px solid rgba(59,156,109,.3); }
+
+/* ── LAYOUT ─────────────────────────────────── */
+.wrap { max-width:980px; margin:0 auto; padding:0 1.5rem 5rem; }
+
+/* ── NAV PILLS ─────────────────────────────── */
+.nav-pills { display:flex; gap:8px; padding:1.5rem 0 .5rem; flex-wrap:wrap; }
+.pill { font-size:13px; font-weight:600; padding:8px 18px; border-radius:30px; cursor:pointer; border:2px solid transparent; transition:all .2s; }
+.pill-1 { background:#EEF3FF; color:var(--iub-dark); border-color:var(--lgray); }
+.pill-2 { background:#EEF3FF; color:var(--iub-dark); border-color:var(--lgray); }
+.pill-3 { background:#EEF3FF; color:var(--iub-dark); border-color:var(--lgray); }
+.pill.active-1 { background:var(--iub-dark); color:var(--iub-yellow); border-color:var(--iub-dark); }
+.pill.active-2 { background:var(--iub-blue); color:var(--white); border-color:var(--iub-blue); }
+.pill.active-3 { background:var(--iub-green); color:var(--white); border-color:var(--iub-green); }
+
+/* ── EXERCISE SECTION ───────────────────────── */
+.ex-section { display:none; animation:fadeUp .35s ease; }
+.ex-section.active { display:block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION BANNER ─────────────────────────── */
+.ex-banner { border-radius:16px; overflow:hidden; margin-bottom:1.5rem; }
+.ex-banner-inner { padding:1.5rem 2rem; display:flex; align-items:flex-start; justify-content:space-between; gap:1.5rem; }
+.ex-banner-left {}
+.ex-banner-num { font-size:10px; font-weight:700; letter-spacing:.08em; opacity:.7; margin-bottom:.3rem; }
+.ex-banner-title { font-size:22px; font-weight:800; color:var(--white); line-height:1.2; margin-bottom:.4rem; }
+.ex-banner-sub { font-size:13px; color:rgba(255,255,255,.65); line-height:1.5; }
+.ex-banner-meta { display:flex; gap:.75rem; flex-direction:column; align-items:flex-end; flex-shrink:0; }
+.meta-badge { font-size:10.5px; font-weight:700; padding:5px 12px; border-radius:20px; background:rgba(255,255,255,.15); color:var(--white); white-space:nowrap; }
+
+/* ── CONTENT CARDS ──────────────────────────── */
+.card { background:var(--white); border:1px solid var(--lgray); border-radius:14px; overflow:hidden; margin-bottom:1.25rem; }
+.card-header { padding:.9rem 1.25rem .75rem; border-bottom:1px solid var(--lgray); display:flex; align-items:center; gap:10px; }
+.card-icon { font-size:18px; flex-shrink:0; }
+.card-title { font-size:15px; font-weight:700; color:var(--iub-dark); flex:1; }
+.card-body { padding:1.1rem 1.25rem 1.25rem; }
+
+/* ── BUSINESS CONTEXT ───────────────────────── */
+.biz-box { background:linear-gradient(135deg,#FFFBE6 0%,#FFF8D0 100%); border:1px solid #E8D800; border-left:4px solid var(--iub-yellow); border-radius:10px; padding:1rem 1.25rem; margin-bottom:.85rem; }
+.biz-box h4 { font-size:12.5px; font-weight:700; color:#5A4800; margin-bottom:.4rem; letter-spacing:.04em; }
+.biz-box p  { font-size:13.5px; color:#4A3A00; line-height:1.65; }
+.biz-box p strong { font-weight:700; }
+
+/* ── OBJECTIVES ─────────────────────────────── */
+.obj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-bottom:.5rem; }
+.obj-item { display:flex; align-items:flex-start; gap:8px; padding:8px 10px; background:var(--off); border-radius:8px; border:1px solid var(--lgray); }
+.obj-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.obj-text { font-size:12.5px; color:var(--dgray); line-height:1.5; }
+
+/* ── DATA TABLE ─────────────────────────────── */
+.data-table { width:100%; border-collapse:collapse; font-size:12.5px; margin:.5rem 0; }
+.data-table th { background:var(--iub-dark); color:var(--white); padding:7px 12px; text-align:left; font-size:11px; font-weight:700; letter-spacing:.04em; }
+.data-table th:first-child { border-radius:8px 0 0 0; }
+.data-table th:last-child  { border-radius:0 8px 0 0; }
+.data-table td { padding:7px 12px; border-bottom:1px solid var(--lgray); color:var(--dgray); vertical-align:top; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:nth-child(even) td { background:#F8FAFF; }
+.pk-badge { font-size:9px; font-weight:700; background:rgba(255,223,45,.25); color:#5A4800; padding:1px 5px; border-radius:3px; }
+.fk-badge { font-size:9px; font-weight:700; background:rgba(0,173,231,.15); color:#004070; padding:1px 5px; border-radius:3px; }
+.type-mono { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--mgray); }
+
+/* ── CODE BLOCK ─────────────────────────────── */
+.code-wrap { background:var(--code-bg); border-radius:12px; overflow:hidden; margin:.85rem 0; border:1px solid rgba(255,255,255,.06); }
+.code-wrap.border-y { border-color:rgba(255,223,45,.25); }
+.code-wrap.border-b { border-color:rgba(0,173,231,.25); }
+.code-wrap.border-g { border-color:rgba(59,156,109,.25); }
+.code-wrap.border-o { border-color:rgba(227,144,55,.25); }
+.code-top { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,.05); background:rgba(255,255,255,.025); }
+.code-label { font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; color:rgba(255,255,255,.35); letter-spacing:.05em; }
+.copy-btn { font-family:'Sora',sans-serif; font-size:11px; font-weight:600; padding:3px 11px; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:rgba(255,255,255,.5); cursor:pointer; transition:all .15s; }
+.copy-btn:hover { background:rgba(255,255,255,.1); color:var(--white); }
+.code-body { padding:1.1rem 1.25rem; font-family:'IBM Plex Mono',monospace; font-size:12.5px; line-height:1.9; overflow-x:auto; white-space:pre; }
+.kw  { color:var(--code-kw); font-weight:600; }
+.str { color:var(--code-str); }
+.num { color:var(--code-num); }
+.cmt { color:var(--code-cmt); font-style:italic; }
+.fn  { color:var(--code-fn); }
+.tp  { color:var(--code-type); }
+.wh  { color:var(--white); }
+.yl  { color:var(--iub-yellow); font-weight:600; }
+
+/* ── LINE EXPLANATION ───────────────────────── */
+.explain-list { display:flex; flex-direction:column; gap:6px; }
+.explain-item { display:flex; align-items:flex-start; gap:10px; padding:9px 12px; border-radius:8px; border:1px solid var(--lgray); background:var(--white); transition:background .15s; }
+.explain-item:hover { background:var(--off); }
+.ex-code { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; white-space:nowrap; padding:2px 8px; border-radius:5px; flex-shrink:0; margin-top:2px; }
+.ex-code-y { background:rgba(255,223,45,.18); color:#5A4800; }
+.ex-code-b { background:rgba(0,173,231,.15); color:#004070; }
+.ex-code-g { background:rgba(59,156,109,.15); color:#0D4A2A; }
+.ex-code-o { background:rgba(227,144,55,.15); color:#5A2800; }
+.ex-code-d { background:rgba(18,16,35,.1); color:var(--iub-dark); }
+.ex-text { font-size:13px; color:var(--dgray); line-height:1.6; flex:1; }
+.ex-text strong { color:var(--iub-dark); font-weight:700; }
+.ex-text code { font-family:'IBM Plex Mono',monospace; font-size:11.5px; background:#EEF1F6; padding:1px 6px; border-radius:4px; }
+
+/* ── OUTPUT BOX ─────────────────────────────── */
+.output-wrap { background:#081208; border:1px solid rgba(59,156,109,.35); border-radius:12px; overflow:hidden; margin:.85rem 0; }
+.output-top { padding:8px 14px; background:rgba(59,156,109,.1); border-bottom:1px solid rgba(59,156,109,.2); display:flex; align-items:center; gap:8px; }
+.output-top-label { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(--iub-green); letter-spacing:.08em; }
+.output-body { padding:1rem 1.25rem; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#A5D6A7; line-height:1.8; }
+.output-ok { color:rgba(255,255,255,.3); font-style:italic; }
+
+/* ── TIP / ALERT ────────────────────────────── */
+.tip { display:flex; gap:10px; padding:.8rem 1.1rem; border-radius:10px; margin:.75rem 0; font-size:13px; line-height:1.6; }
+.tip-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+.tip-y { background:#FFFBE6; border:1px solid #E8D800; color:#4A3A00; }
+.tip-b { background:#E8F5FF; border:1px solid rgba(0,173,231,.4); color:#003A6A; }
+.tip-g { background:#E6F9F0; border:1px solid rgba(59,156,109,.4); color:#0D3A22; }
+.tip-r { background:#FEF0F0; border:1px solid rgba(220,50,50,.3); color:#6A0A0A; }
+.tip strong { font-weight:700; }
+
+/* ── CHALLENGE BOX ──────────────────────────── */
+.challenge { background:var(--iub-dark); border-radius:12px; padding:1.25rem 1.5rem; margin-top:1.25rem; position:relative; overflow:hidden; }
+.challenge::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 100% 50%, rgba(255,223,45,.07) 0%, transparent 60%); pointer-events:none; }
+.challenge-tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.06em; padding:3px 10px; border-radius:20px; background:rgba(255,223,45,.2); color:var(--iub-yellow); margin-bottom:.6rem; }
+.challenge h4 { font-size:14px; font-weight:700; color:var(--white); margin-bottom:.5rem; }
+.challenge p  { font-size:13px; color:rgba(255,255,255,.6); line-height:1.6; }
+.challenge p strong { color:var(--iub-yellow); font-weight:700; }
+.challenge-tasks { display:flex; flex-direction:column; gap:6px; margin-top:.85rem; }
+.ch-task { display:flex; gap:9px; align-items:flex-start; }
+.ch-num { font-size:11px; font-weight:700; font-family:'IBM Plex Mono',monospace; width:22px; height:22px; border-radius:5px; background:rgba(255,223,45,.2); color:var(--iub-yellow); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.ch-text { font-size:13px; color:rgba(255,255,255,.65); line-height:1.55; }
+
+/* ── STEP INDICATOR (within exercise) ──────── */
+.step-row { display:flex; gap:0; margin-bottom:1.25rem; border-radius:10px; overflow:hidden; border:1px solid var(--lgray); }
+.step-item { flex:1; padding:10px 8px; text-align:center; font-size:11px; font-weight:600; cursor:pointer; transition:all .2s; background:var(--white); color:var(--mgray); border-right:1px solid var(--lgray); }
+.step-item:last-child { border-right:none; }
+.step-item.active-step-1 { background:var(--iub-dark); color:var(--iub-yellow); }
+.step-item.active-step-2 { background:var(--iub-blue); color:var(--white); }
+.step-item.active-step-3 { background:var(--iub-green); color:var(--white); }
+.step-panel { display:none; }
+.step-panel.active { display:block; animation:fadeUp .3s ease; }
+
+/* ── DIVIDER ────────────────────────────────── */
+.divider { height:1px; background:var(--lgray); margin:1.5rem 0; }
+
+/* ── PROGRESS TRACKER ───────────────────────── */
+.tracker { display:flex; gap:10px; padding:1rem 1.25rem; background:var(--iub-dark); border-radius:12px; margin-bottom:1.5rem; align-items:center; flex-wrap:wrap; }
+.track-item { display:flex; align-items:center; gap:6px; font-size:12px; color:rgba(255,255,255,.5); font-weight:500; }
+.track-dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.15); transition:background .3s; flex-shrink:0; }
+.track-dot.done { background:var(--iub-green); }
+.track-dot.active { background:var(--iub-yellow); }
+.track-arrow { color:rgba(255,255,255,.2); font-size:14px; }
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media (max-width:600px) {
+  .ex-banner-inner { flex-direction:column; gap:.75rem; }
+  .ex-banner-meta { flex-direction:row; align-items:flex-start; }
+  .step-row { flex-direction:column; }
+  .step-item { border-right:none; border-bottom:1px solid var(--lgray); }
+  .step-item:last-child { border-bottom:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">
+      <div class="logo-sym">
+        <div class="logo-top-row"><div class="l-dot"></div><div class="l-dash"></div></div>
+        <div class="l-b">B</div>
+      </div>
+      <div class="logo-words">INSTITUCIÓN<br>UNIVERSITARIA<br>DE BARRANQUILLA</div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-mod">COM32 · Clase 1 · RA1</div>
+      <div class="hdr-sub">Laboratorio de PL/SQL — TransCaribe S.A.S.</div>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pbar"></div></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span>LABORATORIO GUIADO · CLASE 1</span></div>
+    <h1>3 Ejercicios Prácticos<br><em>PL/SQL con TransCaribe S.A.S.</em></h1>
+    <p class="hero-desc">Variables, tipos de datos, operadores y SELECT INTO aplicados a situaciones reales de una empresa de logística de Barranquilla. Código completo, funcional y explicado línea por línea.</p>
+    <div class="hero-chips">
+      <div class="chip chip-y">⚡ RA1 · CE1 · CE2 · CE3</div>
+      <div class="chip chip-b">🕐 80 minutos de laboratorio</div>
+      <div class="chip chip-g">🗄 Oracle Live SQL</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="wrap">
+
+  <!-- NAV -->
+  <div class="nav-pills">
+    <div class="pill pill-1 active-1" onclick="showEx(1,this)">Ejercicio 1 — Variables &amp; Operadores</div>
+    <div class="pill pill-2" onclick="showEx(2,this)">Ejercicio 2 — Tipos de datos &amp; Nómina</div>
+    <div class="pill pill-3" onclick="showEx(3,this)">Ejercicio 3 — SELECT INTO &amp; Pedidos</div>
+  </div>
+
+  <!-- PROGRESS TRACKER -->
+  <div class="tracker">
+    <div class="track-item"><div class="track-dot active" id="td1"></div>EJ1: Variables</div>
+    <div class="track-arrow">→</div>
+    <div class="track-item"><div class="track-dot" id="td2"></div>EJ2: Nómina</div>
+    <div class="track-arrow">→</div>
+    <div class="track-item"><div class="track-dot" id="td3"></div>EJ3: SELECT INTO</div>
+    <div class="track-arrow">→</div>
+    <div class="track-item"><div class="track-dot" id="td4"></div>Reto HTI</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- EJERCICIO 1 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="ex-section active" id="ex1">
+
+    <div class="ex-banner" style="background:linear-gradient(135deg,var(--iub-dark) 0%,#1E1A40 100%);">
+      <div class="ex-banner-inner">
+        <div class="ex-banner-left">
+          <div class="ex-banner-num">EJERCICIO 1 DE 3</div>
+          <div class="ex-banner-title">Variables, Tipos de Datos y Operadores</div>
+          <div class="ex-banner-sub">Declarar variables, asignar valores y calcular resultados con los datos del conductor Luis Hernández de TransCaribe S.A.S.</div>
+        </div>
+        <div class="ex-banner-meta">
+          <div class="meta-badge">⏱ 20 minutos</div>
+          <div class="meta-badge">🎯 Nivel: Básico</div>
+          <div class="meta-badge">📂 DECLARE · BEGIN</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="step-row" id="tabs1">
+      <div class="step-item active-step-1" onclick="showTab(1,1,this)">📋 Contexto &amp; Datos</div>
+      <div class="step-item" onclick="showTab(1,2,this)">⚙ Preparación BD</div>
+      <div class="step-item" onclick="showTab(1,3,this)">💻 Código PL/SQL</div>
+      <div class="step-item" onclick="showTab(1,4,this)">🔍 Explicación</div>
+      <div class="step-item" onclick="showTab(1,5,this)">▶ Salida esperada</div>
+    </div>
+
+    <!-- TAB 1.1 CONTEXTO -->
+    <div class="step-panel active" id="t1-1">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🏢</div><div class="card-title">Contexto empresarial — TransCaribe S.A.S.</div></div>
+        <div class="card-body">
+          <div class="biz-box">
+            <h4>SITUACIÓN REAL</h4>
+            <p>El área de recursos humanos de <strong>TransCaribe S.A.S.</strong> necesita calcular el salario neto mensual del conductor <strong>Luis Hernández Díaz</strong>. Para esto debe tomar el salario base, sumar el auxilio de transporte legal y restar los descuentos obligatorios de salud (4%) y pensión (4%). El coordinador de nómina realiza este cálculo manualmente en Excel, lo que genera errores frecuentes. Tu tarea es automatizarlo en PL/SQL.</p>
+          </div>
+          <div class="obj-grid">
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-yellow)"></div><div class="obj-text">Declarar variables con tipos <code>VARCHAR2</code>, <code>NUMBER</code> y <code>DATE</code></div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-blue)"></div><div class="obj-text">Asignar valores usando el operador <code>:=</code></div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-green)"></div><div class="obj-text">Usar operadores aritméticos para calcular deducciones y salario neto</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-orange)"></div><div class="obj-text">Mostrar resultados formateados con <code>TO_CHAR</code> y <code>DBMS_OUTPUT</code></div></div>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:13.5px;font-weight:700;color:var(--iub-dark);margin-bottom:.75rem;">Datos del conductor a procesar:</p>
+          <table class="data-table">
+            <thead><tr><th>Campo</th><th>Valor</th><th>Tipo de dato</th><th>Observación</th></tr></thead>
+            <tbody>
+              <tr><td>Nombre completo</td><td><strong>Luis Hernández Díaz</strong></td><td class="type-mono">VARCHAR2(80)</td><td>Texto, máx. 80 caracteres</td></tr>
+              <tr><td>Número de licencia</td><td><strong>ATL-445821</strong></td><td class="type-mono">VARCHAR2(20)</td><td>Texto (tiene guión, no es número)</td></tr>
+              <tr><td>Estado</td><td><strong>ACTIVO</strong></td><td class="type-mono">VARCHAR2(15)</td><td>Valores: ACTIVO / INACTIVO</td></tr>
+              <tr><td>Salario base</td><td><strong>$2.800.000</strong></td><td class="type-mono">NUMBER(12,2)</td><td>12 dígitos totales, 2 decimales</td></tr>
+              <tr><td>Auxilio de transporte</td><td><strong>$162.000</strong></td><td class="type-mono">NUMBER(10,2)</td><td>Valor legal 2025</td></tr>
+              <tr><td>% descuento salud</td><td><strong>4%</strong></td><td class="type-mono">NUMBER(5,2)</td><td>Porcentaje del salario base</td></tr>
+              <tr><td>% descuento pensión</td><td><strong>4%</strong></td><td class="type-mono">NUMBER(5,2)</td><td>Porcentaje del salario base</td></tr>
+              <tr><td>Fecha de ingreso</td><td><strong>15/03/2019</strong></td><td class="type-mono">DATE</td><td>Usar TO_DATE para convertir</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1.2 PREPARACIÓN -->
+    <div class="step-panel" id="t1-2">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">⚙️</div><div class="card-title">Preparación de la base de datos — Script inicial</div></div>
+        <div class="card-body">
+          <p style="font-size:13.5px;color:var(--dgray);line-height:1.65;margin-bottom:.85rem;">Este primer ejercicio <strong>no necesita tablas</strong> — solo usamos variables en memoria. Sin embargo, ejecuta este script para preparar las tablas que usaremos en los Ejercicios 2 y 3, así están listas cuando las necesites.</p>
+          <div class="tip tip-b"><div class="tip-icon">💡</div><div>Copia todo el script, pégalo en Oracle Live SQL y haz clic en <strong>Run</strong>. Solo debes ejecutarlo <strong>una vez</strong> por sesión.</div></div>
+          <div class="code-wrap border-y">
+            <div class="code-top">
+              <span class="code-label">SQL · Script de preparación — TransCaribe S.A.S.</span>
+              <button class="copy-btn" onclick="copyBlock(this,'prep')">Copiar</button>
+            </div>
+            <div class="code-body" id="prep"><span class="cmt">-- ============================================================
+-- TRANSCARIBE S.A.S. — Script de preparación de base de datos
+-- COM32 Programación en Bases de Datos — Clase 1
+-- Ejecutar UNA sola vez al inicio de la sesión
+-- ============================================================</span>
+
+<span class="cmt">-- 1. Crear tabla de conductores</span>
+<span class="kw">CREATE TABLE</span> tc_conductores (
+  id_conductor      <span class="tp">NUMBER</span>           <span class="kw">PRIMARY KEY</span>,
+  nombre            <span class="tp">VARCHAR2</span>(<span class="num">80</span>)    <span class="kw">NOT NULL</span>,
+  licencia          <span class="tp">VARCHAR2</span>(<span class="num">20</span>),
+  categoria_lic     <span class="tp">VARCHAR2</span>(<span class="num">5</span>),
+  salario_base      <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>),
+  estado            <span class="tp">VARCHAR2</span>(<span class="num">15</span>)    <span class="kw">DEFAULT</span> <span class="str">'ACTIVO'</span>,
+  fecha_ingreso     <span class="tp">DATE</span>
+);
+
+<span class="cmt">-- 2. Crear tabla de clientes</span>
+<span class="kw">CREATE TABLE</span> tc_clientes (
+  id_cliente        <span class="tp">NUMBER</span>           <span class="kw">PRIMARY KEY</span>,
+  nombre_empresa    <span class="tp">VARCHAR2</span>(<span class="num">100</span>)   <span class="kw">NOT NULL</span>,
+  ciudad            <span class="tp">VARCHAR2</span>(<span class="num">50</span>),
+  categoria         <span class="tp">VARCHAR2</span>(<span class="num">20</span>),
+  fecha_registro    <span class="tp">DATE</span>             <span class="kw">DEFAULT</span> <span class="fn">SYSDATE</span>
+);
+
+<span class="cmt">-- 3. Crear tabla de pedidos</span>
+<span class="kw">CREATE TABLE</span> tc_pedidos (
+  id_pedido             <span class="tp">NUMBER</span>           <span class="kw">PRIMARY KEY</span>,
+  id_cliente            <span class="tp">NUMBER</span>           <span class="kw">REFERENCES</span> tc_clientes(id_cliente),
+  id_conductor          <span class="tp">NUMBER</span>           <span class="kw">REFERENCES</span> tc_conductores(id_conductor),
+  fecha_pedido          <span class="tp">DATE</span>             <span class="kw">DEFAULT</span> <span class="fn">SYSDATE</span>,
+  fecha_entrega_pactada <span class="tp">DATE</span>,
+  fecha_entrega_real    <span class="tp">DATE</span>,
+  valor_flete           <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>),
+  estado_pedido         <span class="tp">VARCHAR2</span>(<span class="num">20</span>)    <span class="kw">DEFAULT</span> <span class="str">'PENDIENTE'</span>,
+  recargo_demora        <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>)    <span class="kw">DEFAULT</span> <span class="num">0</span>
+);
+
+<span class="cmt">-- 4. Insertar conductores de prueba</span>
+<span class="kw">INSERT INTO</span> tc_conductores
+  <span class="kw">VALUES</span> (<span class="num">10</span>, <span class="str">'Luis Hernández Díaz'</span>,   <span class="str">'ATL-445821'</span>, <span class="str">'C2'</span>, <span class="num">2800000</span>, <span class="str">'ACTIVO'</span>,
+          <span class="fn">TO_DATE</span>(<span class="str">'15/03/2019'</span>,<span class="str">'DD/MM/YYYY'</span>));
+<span class="kw">INSERT INTO</span> tc_conductores
+  <span class="kw">VALUES</span> (<span class="num">11</span>, <span class="str">'Jorge Martínez Polo'</span>,   <span class="str">'BOL-223310'</span>, <span class="str">'C3'</span>, <span class="num">3200000</span>, <span class="str">'ACTIVO'</span>,
+          <span class="fn">TO_DATE</span>(<span class="str">'02/07/2021'</span>,<span class="str">'DD/MM/YYYY'</span>));
+<span class="kw">INSERT INTO</span> tc_conductores
+  <span class="kw">VALUES</span> (<span class="num">12</span>, <span class="str">'Carmen Suárez Ramos'</span>,   <span class="str">'MAG-119045'</span>, <span class="str">'C1'</span>, <span class="num">2500000</span>, <span class="str">'INACTIVO'</span>,
+          <span class="fn">TO_DATE</span>(<span class="str">'28/11/2020'</span>,<span class="str">'DD/MM/YYYY'</span>));
+
+<span class="cmt">-- 5. Insertar clientes de prueba</span>
+<span class="kw">INSERT INTO</span> tc_clientes
+  <span class="kw">VALUES</span> (<span class="num">1</span>, <span class="str">'Almacenes Éxito S.A.'</span>,        <span class="str">'Barranquilla'</span>, <span class="str">'RETAIL'</span>,        <span class="fn">SYSDATE</span>);
+<span class="kw">INSERT INTO</span> tc_clientes
+  <span class="kw">VALUES</span> (<span class="num">2</span>, <span class="str">'Droguería Colsubsidio'</span>,       <span class="str">'Valledupar'</span>,   <span class="str">'FARMACEUTICO'</span>, <span class="fn">SYSDATE</span>);
+<span class="kw">INSERT INTO</span> tc_clientes
+  <span class="kw">VALUES</span> (<span class="num">3</span>, <span class="str">'Supertiendas Olímpica S.A.'</span>,  <span class="str">'Santa Marta'</span>,  <span class="str">'RETAIL'</span>,        <span class="fn">SYSDATE</span>);
+
+<span class="cmt">-- 6. Insertar pedidos de prueba (3 escenarios del caso)</span>
+<span class="kw">INSERT INTO</span> tc_pedidos
+  <span class="kw">VALUES</span> (<span class="num">1001</span>, <span class="num">1</span>, <span class="num">10</span>, <span class="fn">SYSDATE</span>-<span class="num">5</span>, <span class="fn">SYSDATE</span>-<span class="num">2</span>, <span class="fn">SYSDATE</span>-<span class="num">2</span>, <span class="num">480000</span>, <span class="str">'ENTREGADO'</span>, <span class="num">0</span>);
+<span class="kw">INSERT INTO</span> tc_pedidos
+  <span class="kw">VALUES</span> (<span class="num">1002</span>, <span class="num">2</span>, <span class="num">10</span>, <span class="fn">SYSDATE</span>-<span class="num">8</span>, <span class="fn">SYSDATE</span>-<span class="num">5</span>, <span class="fn">SYSDATE</span>-<span class="num">3</span>, <span class="num">620000</span>, <span class="str">'DEMORADO'</span>,  <span class="num">0</span>);
+<span class="kw">INSERT INTO</span> tc_pedidos
+  <span class="kw">VALUES</span> (<span class="num">1003</span>, <span class="num">3</span>, <span class="num">11</span>, <span class="fn">SYSDATE</span>-<span class="num">15</span>,<span class="fn">SYSDATE</span>-<span class="num">10</span>,<span class="fn">SYSDATE</span>-<span class="num">3</span>, <span class="num">950000</span>, <span class="str">'DEMORADO'</span>,  <span class="num">0</span>);
+
+<span class="kw">COMMIT</span>;
+
+<span class="cmt">-- Verificar que todo quedó bien</span>
+<span class="kw">SELECT</span> <span class="str">'Conductores: '</span> || <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> tc_conductores;
+<span class="kw">SELECT</span> <span class="str">'Pedidos:     '</span> || <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> tc_pedidos;</div>
+          </div>
+          <div class="output-wrap">
+            <div class="output-top"><span class="output-top-label">▶ SALIDA ESPERADA DEL SCRIPT</span></div>
+            <div class="output-body">Conductores: 3
+Pedidos:     3
+
+<span class="output-ok">-- Si ves estos conteos, la BD está lista para los ejercicios.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1.3 CÓDIGO -->
+    <div class="step-panel" id="t1-3">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">💻</div><div class="card-title">Código PL/SQL completo — Ejercicio 1</div></div>
+        <div class="card-body">
+          <div class="tip tip-y"><div class="tip-icon">⚠️</div><div><strong>Antes de ejecutar:</strong> asegúrate de haber corrido <code>SET SERVEROUTPUT ON;</code> en tu sesión de Oracle Live SQL.</div></div>
+          <div class="code-wrap border-y">
+            <div class="code-top">
+              <span class="code-label">PL/SQL · Ejercicio 1 · Variables y operadores — TransCaribe</span>
+              <button class="copy-btn" onclick="copyBlock(this,'ej1')">Copiar código</button>
+            </div>
+            <div class="code-body" id="ej1"><span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>;
+
+<span class="cmt">-- ============================================================
+-- EJERCICIO 1: Variables, tipos de datos y operadores
+-- Caso: Liquidación mensual del conductor de TransCaribe
+-- ============================================================</span>
+<span class="kw">DECLARE</span>
+  <span class="cmt">-- Variables de tipo texto (VARCHAR2)</span>
+  v_nombre_conductor   <span class="tp">VARCHAR2</span>(<span class="num">80</span>)   := <span class="str">'Luis Hernández Díaz'</span>;
+  v_numero_licencia    <span class="tp">VARCHAR2</span>(<span class="num">20</span>)   := <span class="str">'ATL-445821'</span>;
+  v_categoria_licencia <span class="tp">VARCHAR2</span>(<span class="num">5</span>)    := <span class="str">'C2'</span>;
+  v_estado             <span class="tp">VARCHAR2</span>(<span class="num">15</span>)   := <span class="str">'ACTIVO'</span>;
+
+  <span class="cmt">-- Variables de tipo numérico</span>
+  v_salario_base       <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>)  := <span class="num">2800000</span>;
+  v_auxilio_transporte <span class="tp">NUMBER</span>(<span class="num">10</span>,<span class="num">2</span>)  := <span class="num">162000</span>;
+  v_pct_salud          <span class="tp">NUMBER</span>(<span class="num">5</span>,<span class="num">2</span>)   := <span class="num">4</span>;   <span class="cmt">-- Porcentaje 4%</span>
+  v_pct_pension        <span class="tp">NUMBER</span>(<span class="num">5</span>,<span class="num">2</span>)   := <span class="num">4</span>;   <span class="cmt">-- Porcentaje 4%</span>
+
+  <span class="cmt">-- Variables calculadas (sin valor inicial, se asignan en BEGIN)</span>
+  v_descuento_salud    <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+  v_descuento_pension  <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+  v_total_descuentos   <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+  v_salario_neto       <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+
+  <span class="cmt">-- Variable de tipo fecha</span>
+  v_fecha_ingreso      <span class="tp">DATE</span>          := <span class="fn">TO_DATE</span>(<span class="str">'15/03/2019'</span>, <span class="str">'DD/MM/YYYY'</span>);
+  v_fecha_proceso      <span class="tp">DATE</span>          := <span class="fn">SYSDATE</span>;
+
+  <span class="cmt">-- Constante: no puede cambiar después de asignada</span>
+  c_empresa            <span class="kw">CONSTANT</span> <span class="tp">VARCHAR2</span>(<span class="num">50</span>) := <span class="str">'TransCaribe S.A.S.'</span>;
+
+<span class="kw">BEGIN</span>
+  <span class="cmt">-- ── Paso 1: Calcular deducciones ──────────────────────────</span>
+  v_descuento_salud   := v_salario_base * (v_pct_salud   / <span class="num">100</span>);
+  v_descuento_pension := v_salario_base * (v_pct_pension / <span class="num">100</span>);
+  v_total_descuentos  := v_descuento_salud + v_descuento_pension;
+
+  <span class="cmt">-- ── Paso 2: Calcular salario neto ─────────────────────────</span>
+  v_salario_neto := v_salario_base
+                    + v_auxilio_transporte
+                    - v_total_descuentos;
+
+  <span class="cmt">-- ── Paso 3: Mostrar el comprobante de nómina ──────────────</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╔══════════════════════════════════════╗'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'║  COMPROBANTE DE NÓMINA — '</span> || c_empresa || <span class="str">'  ║'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╠══════════════════════════════════════╣'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Conductor  : '</span> || v_nombre_conductor);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Licencia   : '</span> || v_numero_licencia ||
+                       <span class="str">'  (Cat. '</span> || v_categoria_licencia || <span class="str">')'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Estado     : '</span> || v_estado);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'F. ingreso : '</span> || <span class="fn">TO_CHAR</span>(v_fecha_ingreso, <span class="str">'DD/MM/YYYY'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'F. proceso : '</span> || <span class="fn">TO_CHAR</span>(v_fecha_proceso,  <span class="str">'DD/MM/YYYY'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'──────────────────────────────────────'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Salario base     : $'</span> || <span class="fn">TO_CHAR</span>(v_salario_base,       <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Aux. transporte  : $'</span> || <span class="fn">TO_CHAR</span>(v_auxilio_transporte, <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Desc. salud (4%) : $'</span> || <span class="fn">TO_CHAR</span>(v_descuento_salud,    <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Desc. pensión(4%): $'</span> || <span class="fn">TO_CHAR</span>(v_descuento_pension,  <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Total descuentos : $'</span> || <span class="fn">TO_CHAR</span>(v_total_descuentos,  <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'══════════════════════════════════════'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'SALARIO NETO     : $'</span> || <span class="fn">TO_CHAR</span>(v_salario_neto,       <span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╚══════════════════════════════════════╝'</span>);
+<span class="kw">END</span>;
+/</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1.4 EXPLICACIÓN -->
+    <div class="step-panel" id="t1-4">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🔍</div><div class="card-title">Explicación línea por línea</div></div>
+        <div class="card-body">
+          <p style="font-size:13.5px;color:var(--mgray);margin-bottom:1rem;">Cada instrucción del código tiene un propósito técnico y un impacto empresarial. Léelas con calma antes de ejecutar.</p>
+          <div class="explain-list">
+            <div class="explain-item"><span class="ex-code ex-code-d">DECLARE</span><div class="ex-text"><strong>Abre la sección de declaración.</strong> Todas las variables que el bloque va a usar deben declararse aquí, antes del BEGIN. Es como el formulario de recursos del programa: aquí pides todo lo que vas a necesitar.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-y">VARCHAR2(80)</span><div class="ex-text"><strong>Tipo de dato para texto variable.</strong> El número entre paréntesis es el máximo de caracteres. <code>VARCHAR2(80)</code> puede guardar hasta 80 caracteres. Si le asignas "Luis" (4 caracteres), solo usa 4 — no desperdicia espacio.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-y">:=</span><div class="ex-text"><strong>Operador de asignación de PL/SQL.</strong> Se lee "asígnese el valor". <code>v_nombre := 'Luis'</code> guarda el texto 'Luis' en la variable. Es diferente del <code>=</code> que solo compara valores. Este es el error más común al empezar.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">NUMBER(12,2)</span><div class="ex-text"><strong>12 dígitos totales, 2 decimales.</strong> Perfecto para valores monetarios. <code>NUMBER(12,2)</code> puede guardar hasta 9,999,999,999.99. Para porcentajes se usa <code>NUMBER(5,2)</code> que permite valores como 4.00 o 99.99.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">CONSTANT</span><div class="ex-text"><strong>Declara un valor que no puede cambiar.</strong> <code>c_empresa CONSTANT VARCHAR2(50) := 'TransCaribe S.A.S.'</code> significa que si intentas cambiar <code>c_empresa</code> dentro del BEGIN, Oracle lanzará un error. Convención: prefijo <code>c_</code> para constantes.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">TO_DATE()</span><div class="ex-text"><strong>Convierte texto a fecha.</strong> Oracle maneja fechas en su propio formato interno. Para asignar una fecha específica debes convertirla: <code>TO_DATE('15/03/2019', 'DD/MM/YYYY')</code>. El segundo parámetro es la máscara que le dice cómo interpretar el texto.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">SYSDATE</span><div class="ex-text"><strong>Función que retorna la fecha y hora actuales del servidor Oracle.</strong> No lleva paréntesis. Cada vez que se ejecuta el bloque, <code>SYSDATE</code> devuelve el momento actual del servidor, no el de tu computador.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-d">BEGIN</span><div class="ex-text"><strong>Abre la sección ejecutable.</strong> Todo el código que produce resultados o realiza cálculos va entre BEGIN y END. Las variables declaradas en DECLARE ya existen aquí con sus valores iniciales.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">v := a * (b/100)</span><div class="ex-text"><strong>Cálculo de porcentaje.</strong> Para calcular el 4% de <code>v_salario_base</code>: <code>v_salario_base * (v_pct_salud / 100)</code>. La división entre 100 convierte el porcentaje a decimal (4 → 0.04). Los paréntesis aseguran el orden de operaciones correcto.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-y">TO_CHAR(num,'FM...')</span><div class="ex-text"><strong>Formatea números como texto legible.</strong> <code>TO_CHAR(2800000, 'FM999,999,999')</code> produce <code>2,800,000</code>. El prefijo <code>FM</code> (Fill Mode) elimina los espacios en blanco iniciales que Oracle agrega por defecto sin él.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-y">||</span><div class="ex-text"><strong>Operador de concatenación.</strong> Une dos cadenas de texto: <code>'Salario: $' || v_salario</code>. Se puede encadenar múltiples veces: <code>a || b || c</code>. Si alguno de los valores es NULL, la concatenación retorna NULL — ojo con variables no inicializadas.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">DBMS_OUTPUT .PUT_LINE()</span><div class="ex-text"><strong>Imprime una línea de texto en la consola.</strong> Solo funciona si <code>SET SERVEROUTPUT ON</code> está activo. El parámetro puede ser texto fijo, una variable, o una concatenación de ambos. Cada llamada imprime en una línea nueva.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-d">END; /</span><div class="ex-text"><strong>Cierra el bloque y lo ejecuta.</strong> El <code>;</code> después de END es obligatorio — sin él Oracle lanza ORA-06550. La <code>/</code> en la siguiente línea le dice al intérprete que envíe el bloque completo al servidor Oracle para ejecutarlo.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1.5 SALIDA -->
+    <div class="step-panel" id="t1-5">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">▶</div><div class="card-title">Salida esperada y reto</div></div>
+        <div class="card-body">
+          <div class="output-wrap">
+            <div class="output-top"><span class="output-top-label">▶ SALIDA ESPERADA EN ORACLE LIVE SQL</span></div>
+            <div class="output-body">╔══════════════════════════════════════╗
+║  COMPROBANTE DE NÓMINA — TransCaribe S.A.S.  ║
+╠══════════════════════════════════════╣
+Conductor  : Luis Hernández Díaz
+Licencia   : ATL-445821  (Cat. C2)
+Estado     : ACTIVO
+F. ingreso : 15/03/2019
+F. proceso : 08/06/2026
+──────────────────────────────────────
+Salario base     : $2,800,000
+Aux. transporte  : $162,000
+Desc. salud (4%) : $112,000
+Desc. pensión(4%): $112,000
+Total descuentos : $224,000
+══════════════════════════════════════
+SALARIO NETO     : $2,738,000
+╚══════════════════════════════════════╝
+
+<span class="output-ok">PL/SQL procedure successfully completed.</span></div>
+          </div>
+          <div class="challenge">
+            <div class="challenge-tag">🎯 RETO PARA EL ESTUDIANTE</div>
+            <h4>Modifica el bloque para procesar a Jorge Martínez Polo</h4>
+            <p>Con los datos del conductor <strong>Jorge Martínez Polo</strong> (id 11, salario $3.200.000, licencia C3) calcula su nómina. Además, agrega dos mejoras al comprobante:</p>
+            <div class="challenge-tasks">
+              <div class="ch-task"><div class="ch-num">1</div><div class="ch-text">Agrega una línea que muestre los <strong>años de antigüedad</strong> del conductor usando la diferencia entre SYSDATE y la fecha de ingreso dividida entre 365.</div></div>
+              <div class="ch-task"><div class="ch-num">2</div><div class="ch-text">Agrega un campo <strong>"Prima de antigüedad"</strong>: si lleva más de 3 años, la prima es el 5% del salario base; si no, es 0. (Pista: usarás una estructura IF en la siguiente clase — por ahora calcula manualmente o usa una variable booleana).</div></div>
+              <div class="ch-task"><div class="ch-num">3</div><div class="ch-text">Cambia el formato de la fecha de proceso para mostrar también la hora: <code>TO_CHAR(SYSDATE, 'DD/MM/YYYY HH24:MI:SS')</code>.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ex1 -->
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- EJERCICIO 2 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="ex-section" id="ex2">
+
+    <div class="ex-banner" style="background:linear-gradient(135deg,#003A6A 0%,#005A9E 100%);">
+      <div class="ex-banner-inner">
+        <div class="ex-banner-left">
+          <div class="ex-banner-num">EJERCICIO 2 DE 3</div>
+          <div class="ex-banner-title">Tipos de datos compuestos y cálculos de nómina masiva</div>
+          <div class="ex-banner-sub">Usar múltiples tipos de datos, el operador TRUNC, comentarios de bloque y variables booleanas para procesar la nómina de toda la flota de conductores.</div>
+        </div>
+        <div class="ex-banner-meta">
+          <div class="meta-badge">⏱ 20 minutos</div>
+          <div class="meta-badge">🎯 Nivel: Básico-Intermedio</div>
+          <div class="meta-badge">📂 DATE · BOOLEAN · TRUNC</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row" id="tabs2">
+      <div class="step-item active-step-2" onclick="showTab(2,1,this)">📋 Contexto &amp; Datos</div>
+      <div class="step-item" onclick="showTab(2,2,this)">💻 Código PL/SQL</div>
+      <div class="step-item" onclick="showTab(2,3,this)">🔍 Explicación</div>
+      <div class="step-item" onclick="showTab(2,4,this)">▶ Salida esperada</div>
+    </div>
+
+    <!-- TAB 2.1 CONTEXTO -->
+    <div class="step-panel active" id="t2-1">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🏢</div><div class="card-title">Contexto empresarial — Reporte de nómina multi-conductor</div></div>
+        <div class="card-body">
+          <div class="biz-box">
+            <h4>SITUACIÓN REAL</h4>
+            <p>El gerente de TransCaribe necesita un <strong>reporte rápido de los 3 conductores activos</strong> para la reunión de junta directiva. Requiere ver: nombre, salario, años en la empresa, si es elegible para bonificación (más de 2 años de antigüedad) y el salario neto de cada uno. Este ejercicio usa <strong>tipos de datos adicionales</strong>, operaciones con fechas y la variable BOOLEAN de PL/SQL.</p>
+          </div>
+          <div class="obj-grid">
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-blue)"></div><div class="obj-text">Operar con fechas: restar fechas para obtener días, dividir para obtener años</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-blue)"></div><div class="obj-text">Usar <code>BOOLEAN</code> para indicadores lógicos (TRUE/FALSE)</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-blue)"></div><div class="obj-text">Aplicar <code>TRUNC()</code> para truncar decimales sin redondear</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-blue)"></div><div class="obj-text">Usar comentarios de bloque <code>/* ... */</code> para documentar secciones</div></div>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:13.5px;font-weight:700;color:var(--iub-dark);margin-bottom:.75rem;">Los 3 conductores a procesar (ya en la BD):</p>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Salario base</th><th>Fecha ingreso</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td><strong>Luis Hernández Díaz</strong></td><td>$2,800,000</td><td>15/03/2019</td><td>ACTIVO</td></tr>
+              <tr><td>11</td><td><strong>Jorge Martínez Polo</strong></td><td>$3,200,000</td><td>02/07/2021</td><td>ACTIVO</td></tr>
+              <tr><td>12</td><td><strong>Carmen Suárez Ramos</strong></td><td>$2,500,000</td><td>28/11/2020</td><td>INACTIVO</td></tr>
+            </tbody>
+          </table>
+          <div class="tip tip-b"><div class="tip-icon">📌</div><div>En este ejercicio los datos se declaran <strong>directamente en el DECLARE</strong> (sin SELECT INTO todavía). En el Ejercicio 3 aprenderemos a traerlos desde la tabla. Este orden es pedagógico: primero la estructura, luego la conexión con la BD.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2.2 CÓDIGO -->
+    <div class="step-panel" id="t2-2">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">💻</div><div class="card-title">Código PL/SQL completo — Ejercicio 2</div></div>
+        <div class="card-body">
+          <div class="code-wrap border-b">
+            <div class="code-top">
+              <span class="code-label">PL/SQL · Ejercicio 2 · Tipos compuestos, fechas y booleanos</span>
+              <button class="copy-btn" onclick="copyBlock(this,'ej2')">Copiar código</button>
+            </div>
+            <div class="code-body" id="ej2"><span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>;
+
+<span class="cmt">/* ============================================================
+   EJERCICIO 2: Tipos de datos, operaciones con fechas
+   y variable BOOLEAN en PL/SQL
+   Caso: Reporte de nómina multi-conductor — TransCaribe S.A.S.
+   ============================================================ */</span>
+<span class="kw">DECLARE</span>
+  <span class="cmt">/* ── Conductor 1: Luis Hernández ─────────────────────── */</span>
+  v_nombre1      <span class="tp">VARCHAR2</span>(<span class="num">80</span>)  := <span class="str">'Luis Hernández Díaz'</span>;
+  v_salario1     <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>) := <span class="num">2800000</span>;
+  v_ingreso1     <span class="tp">DATE</span>          := <span class="fn">TO_DATE</span>(<span class="str">'15/03/2019'</span>,<span class="str">'DD/MM/YYYY'</span>);
+  v_estado1      <span class="tp">VARCHAR2</span>(<span class="num">15</span>)  := <span class="str">'ACTIVO'</span>;
+
+  <span class="cmt">/* ── Conductor 2: Jorge Martínez ─────────────────────── */</span>
+  v_nombre2      <span class="tp">VARCHAR2</span>(<span class="num">80</span>)  := <span class="str">'Jorge Martínez Polo'</span>;
+  v_salario2     <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>) := <span class="num">3200000</span>;
+  v_ingreso2     <span class="tp">DATE</span>          := <span class="fn">TO_DATE</span>(<span class="str">'02/07/2021'</span>,<span class="str">'DD/MM/YYYY'</span>);
+  v_estado2      <span class="tp">VARCHAR2</span>(<span class="num">15</span>)  := <span class="str">'ACTIVO'</span>;
+
+  <span class="cmt">/* ── Conductor 3: Carmen Suárez ──────────────────────── */</span>
+  v_nombre3      <span class="tp">VARCHAR2</span>(<span class="num">80</span>)  := <span class="str">'Carmen Suárez Ramos'</span>;
+  v_salario3     <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>) := <span class="num">2500000</span>;
+  v_ingreso3     <span class="tp">DATE</span>          := <span class="fn">TO_DATE</span>(<span class="str">'28/11/2020'</span>,<span class="str">'DD/MM/YYYY'</span>);
+  v_estado3      <span class="tp">VARCHAR2</span>(<span class="num">15</span>)  := <span class="str">'INACTIVO'</span>;
+
+  <span class="cmt">/* ── Variables calculadas: antigüedad ────────────────── */</span>
+  v_anos1        <span class="tp">NUMBER</span>;
+  v_anos2        <span class="tp">NUMBER</span>;
+  v_anos3        <span class="tp">NUMBER</span>;
+
+  <span class="cmt">/* ── Variables BOOLEAN: elegibilidad bonificación ────── */</span>
+  <span class="cmt">-- BOOLEAN solo existe en PL/SQL, no en columnas de tabla</span>
+  v_bono1        <span class="tp">BOOLEAN</span>;
+  v_bono2        <span class="tp">BOOLEAN</span>;
+  v_bono3        <span class="tp">BOOLEAN</span>;
+
+  <span class="cmt">/* ── Variables de salario neto ───────────────────────── */</span>
+  v_neto1        <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+  v_neto2        <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+  v_neto3        <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>);
+
+  <span class="cmt">/* ── Constantes del módulo ───────────────────────────── */</span>
+  c_auxilio      <span class="kw">CONSTANT</span> <span class="tp">NUMBER</span> := <span class="num">162000</span>;
+  c_pct_desc     <span class="kw">CONSTANT</span> <span class="tp">NUMBER</span> := <span class="num">8</span>;       <span class="cmt">-- 4% salud + 4% pensión</span>
+  c_anos_bono    <span class="kw">CONSTANT</span> <span class="tp">NUMBER</span> := <span class="num">2</span>;       <span class="cmt">-- años mínimos para bono</span>
+
+<span class="kw">BEGIN</span>
+  <span class="cmt">/* ── Calcular años de antigüedad ─────────────────────
+     Resta de fechas en Oracle retorna DÍAS.
+     Dividir entre 365 da años aproximados.
+     TRUNC() elimina los decimales (sin redondear).          */</span>
+  v_anos1 := <span class="fn">TRUNC</span>((<span class="fn">SYSDATE</span> - v_ingreso1) / <span class="num">365</span>);
+  v_anos2 := <span class="fn">TRUNC</span>((<span class="fn">SYSDATE</span> - v_ingreso2) / <span class="num">365</span>);
+  v_anos3 := <span class="fn">TRUNC</span>((<span class="fn">SYSDATE</span> - v_ingreso3) / <span class="num">365</span>);
+
+  <span class="cmt">/* ── Evaluar elegibilidad de bonificación ─────────────
+     BOOLEAN recibe TRUE o FALSE directamente.
+     Una expresión de comparación (a > b) retorna BOOLEAN.  */</span>
+  v_bono1 := (v_anos1 > c_anos_bono);
+  v_bono2 := (v_anos2 > c_anos_bono);
+  v_bono3 := (v_anos3 > c_anos_bono);
+
+  <span class="cmt">/* ── Calcular salario neto ───────────────────────────── */</span>
+  v_neto1 := v_salario1 + c_auxilio - (v_salario1 * c_pct_desc / <span class="num">100</span>);
+  v_neto2 := v_salario2 + c_auxilio - (v_salario2 * c_pct_desc / <span class="num">100</span>);
+  v_neto3 := v_salario3 + c_auxilio - (v_salario3 * c_pct_desc / <span class="num">100</span>);
+
+  <span class="cmt">/* ── Imprimir reporte ────────────────────────────────── */</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╔══════════════════════════════════════════╗'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'║   REPORTE DE NÓMINA — TRANSCARIBE S.A.S.  ║'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'║   Fecha: '</span> || <span class="fn">TO_CHAR</span>(<span class="fn">SYSDATE</span>,<span class="str">'DD/MM/YYYY'</span>) || <span class="str">'                    ║'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╠══════════════════════════════════════════╣'</span>);
+
+  <span class="cmt">-- Conductor 1</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'► '</span> || v_nombre1 || <span class="str">' ['</span> || v_estado1 || <span class="str">']'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Antigüedad : '</span> || v_anos1 || <span class="str">' años'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Salario neto: $'</span> || <span class="fn">TO_CHAR</span>(v_neto1,<span class="str">'FM999,999,999'</span>));
+  <span class="cmt">-- La función CASE para convertir BOOLEAN a texto</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Bono antig. : '</span> ||
+    <span class="kw">CASE</span> <span class="kw">WHEN</span> v_bono1 <span class="kw">THEN</span> <span class="str">'SÍ aplica'</span> <span class="kw">ELSE</span> <span class="str">'NO aplica'</span> <span class="kw">END</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'──────────────────────────────────────────'</span>);
+
+  <span class="cmt">-- Conductor 2</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'► '</span> || v_nombre2 || <span class="str">' ['</span> || v_estado2 || <span class="str">']'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Antigüedad : '</span> || v_anos2 || <span class="str">' años'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Salario neto: $'</span> || <span class="fn">TO_CHAR</span>(v_neto2,<span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Bono antig. : '</span> ||
+    <span class="kw">CASE</span> <span class="kw">WHEN</span> v_bono2 <span class="kw">THEN</span> <span class="str">'SÍ aplica'</span> <span class="kw">ELSE</span> <span class="str">'NO aplica'</span> <span class="kw">END</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'──────────────────────────────────────────'</span>);
+
+  <span class="cmt">-- Conductor 3</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'► '</span> || v_nombre3 || <span class="str">' ['</span> || v_estado3 || <span class="str">']'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Antigüedad : '</span> || v_anos3 || <span class="str">' años'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Salario neto: $'</span> || <span class="fn">TO_CHAR</span>(v_neto3,<span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'  Bono antig. : '</span> ||
+    <span class="kw">CASE</span> <span class="kw">WHEN</span> v_bono3 <span class="kw">THEN</span> <span class="str">'SÍ aplica'</span> <span class="kw">ELSE</span> <span class="str">'NO aplica'</span> <span class="kw">END</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╚══════════════════════════════════════════╝'</span>);
+<span class="kw">END</span>;
+/</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2.3 EXPLICACIÓN -->
+    <div class="step-panel" id="t2-3">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🔍</div><div class="card-title">Explicación línea por línea — Conceptos nuevos</div></div>
+        <div class="card-body">
+          <div class="explain-list">
+            <div class="explain-item"><span class="ex-code ex-code-b">/* ... */</span><div class="ex-text"><strong>Comentario de bloque (múltiples líneas).</strong> Todo lo que esté entre <code>/*</code> y <code>*/</code> es ignorado por Oracle. Úsalo para describir secciones largas del código. El comentario de una sola línea usa <code>--</code>. Ambos son válidos en PL/SQL y SQL.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">TRUNC(num)</span><div class="ex-text"><strong>Trunca el número eliminando los decimales, sin redondear.</strong> <code>TRUNC(7.9)</code> retorna 7, no 8. Para antigüedad en años es preferible al redondeo: un conductor con 7.9 años no tiene 8 años de antigüedad completos. <code>ROUND()</code> redondearía y daría 8 — incorrecto para este cálculo.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">SYSDATE - fecha</span><div class="ex-text"><strong>Resta de fechas en Oracle retorna DÍAS como número decimal.</strong> <code>SYSDATE - TO_DATE('15/03/2019','DD/MM/YYYY')</code> retorna algo como 2641.7. Dividir entre 365 da los años aproximados. Para más precisión se puede usar <code>MONTHS_BETWEEN()</code> dividido entre 12.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">BOOLEAN</span><div class="ex-text"><strong>Tipo de dato que solo acepta TRUE, FALSE o NULL.</strong> <strong>IMPORTANTE:</strong> BOOLEAN existe solo en PL/SQL — NO puedes crear una columna de tabla tipo BOOLEAN en Oracle. Para guardar booleanos en una tabla se usa <code>NUMBER(1)</code> (0 y 1) o <code>VARCHAR2(1)</code> ('S' y 'N').</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">v_bono := (a &gt; b)</span><div class="ex-text"><strong>Asignar el resultado de una comparación a una variable BOOLEAN.</strong> La expresión <code>(v_anos1 > c_anos_bono)</code> es una comparación que retorna TRUE o FALSE. Ese resultado se guarda directamente en la variable booleana sin necesidad de IF.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">CASE WHEN v THEN</span><div class="ex-text"><strong>Expresión condicional inline.</strong> Se usa aquí porque <code>DBMS_OUTPUT.PUT_LINE</code> necesita texto, pero BOOLEAN no es texto. <code>CASE WHEN v_bono1 THEN 'SÍ' ELSE 'NO' END</code> convierte el booleano a texto que sí se puede concatenar e imprimir.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-b">c_pct_desc := 8</span><div class="ex-text"><strong>Constante que suma 4% salud + 4% pensión = 8%.</strong> Usar una constante para el total de descuentos hace el código más mantenible: si cambia la ley y el porcentaje sube, solo cambias un valor y el cálculo de los 3 conductores se actualiza automáticamente.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2.4 SALIDA -->
+    <div class="step-panel" id="t2-4">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">▶</div><div class="card-title">Salida esperada y reto</div></div>
+        <div class="card-body">
+          <div class="output-wrap">
+            <div class="output-top"><span class="output-top-label">▶ SALIDA ESPERADA (los años varían según la fecha de ejecución)</span></div>
+            <div class="output-body">╔══════════════════════════════════════════╗
+║   REPORTE DE NÓMINA — TRANSCARIBE S.A.S.  ║
+║   Fecha: 08/06/2026                       ║
+╠══════════════════════════════════════════╣
+► Luis Hernández Díaz [ACTIVO]
+  Antigüedad : 7 años
+  Salario neto: $2,738,000
+  Bono antig. : SÍ aplica
+──────────────────────────────────────────
+► Jorge Martínez Polo [ACTIVO]
+  Antigüedad : 4 años
+  Salario neto: $3,118,000
+  Bono antig. : SÍ aplica
+──────────────────────────────────────────
+► Carmen Suárez Ramos [INACTIVO]
+  Antigüedad : 5 años
+  Salario neto: $2,462,000
+  Bono antig. : SÍ aplica
+╚══════════════════════════════════════════╝
+
+<span class="output-ok">PL/SQL procedure successfully completed.</span></div>
+          </div>
+          <div class="challenge">
+            <div class="challenge-tag">🎯 RETO PARA EL ESTUDIANTE</div>
+            <h4>Ampliar el reporte con totales generales</h4>
+            <p>La junta directiva también necesita los <strong>totales consolidados</strong> de la nómina. Añade al final del reporte:</p>
+            <div class="challenge-tasks">
+              <div class="ch-task"><div class="ch-num">1</div><div class="ch-text">Una variable <strong>v_total_nomina</strong> que sume los salarios netos de los 3 conductores activos (no incluir INACTIVO). Declárala y calcúlala antes del bloque de impresión.</div></div>
+              <div class="ch-task"><div class="ch-num">2</div><div class="ch-text">Mostrar al final: <strong>"Total nómina activos: $X,XXX,XXX"</strong> y <strong>"Promedio salario neto: $X,XXX,XXX"</strong> (divide el total entre 2, que son los activos).</div></div>
+              <div class="ch-task"><div class="ch-num">3</div><div class="ch-task"><div class="ch-num">3</div><div class="ch-text">Agrega un indicador de <strong>conductor con mayor salario</strong>: declara una variable <code>v_nombre_max VARCHAR2(80)</code> y asígnale el nombre del conductor con el salario más alto usando expresiones comparativas.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ex2 -->
+
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- EJERCICIO 3 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="ex-section" id="ex3">
+
+    <div class="ex-banner" style="background:linear-gradient(135deg,#0D3A22 0%,#1A5E3A 100%);">
+      <div class="ex-banner-inner">
+        <div class="ex-banner-left">
+          <div class="ex-banner-num">EJERCICIO 3 DE 3</div>
+          <div class="ex-banner-title">SELECT INTO — Consultar pedidos desde la base de datos</div>
+          <div class="ex-banner-sub">El puente fundamental entre SQL y PL/SQL. Traer datos reales de la tabla tc_pedidos a variables PL/SQL y calcular el recargo de demora de TransCaribe automáticamente.</div>
+        </div>
+        <div class="ex-banner-meta">
+          <div class="meta-badge">⏱ 25 minutos</div>
+          <div class="meta-badge">🎯 Nivel: Intermedio</div>
+          <div class="meta-badge">📂 SELECT INTO · %TYPE · JOIN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row" id="tabs3">
+      <div class="step-item active-step-3" onclick="showTab(3,1,this)">📋 Contexto &amp; Datos</div>
+      <div class="step-item" onclick="showTab(3,2,this)">💻 Código PL/SQL</div>
+      <div class="step-item" onclick="showTab(3,3,this)">🔍 Explicación</div>
+      <div class="step-item" onclick="showTab(3,4,this)">▶ Salida esperada</div>
+      <div class="step-item" onclick="showTab(3,5,this)">⚠ Errores comunes</div>
+    </div>
+
+    <!-- TAB 3.1 CONTEXTO -->
+    <div class="step-panel active" id="t3-1">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🏢</div><div class="card-title">Contexto empresarial — Sistema de alertas de pedidos demorados</div></div>
+        <div class="card-body">
+          <div class="biz-box">
+            <h4>SITUACIÓN REAL — REQ-01 DE TRANSCARIBE</h4>
+            <p>El Ing. Carlos Parra requiere que el sistema consulte automáticamente un pedido de la base de datos, determine si está demorado comparando las fechas de entrega y calcule el recargo correspondiente según la política de la empresa. Este es el primer paso para automatizar el proceso que actualmente consume <strong>10 horas laborales semanales</strong>.</p>
+          </div>
+          <div class="obj-grid">
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-green)"></div><div class="obj-text">Usar <code>SELECT INTO</code> para traer datos de la BD a variables</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-green)"></div><div class="obj-text">Declarar variables con <code>%TYPE</code> heredando el tipo de la columna</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-green)"></div><div class="obj-text">Hacer JOIN dentro del SELECT INTO para traer datos de varias tablas</div></div>
+            <div class="obj-item"><div class="obj-dot" style="background:var(--iub-green)"></div><div class="obj-text">Calcular días de retraso restando fechas y aplicar la política de recargos</div></div>
+          </div>
+          <div class="divider"></div>
+          <p style="font-size:13.5px;font-weight:700;color:var(--iub-dark);margin-bottom:.75rem;">Política de recargos TransCaribe:</p>
+          <table class="data-table">
+            <thead><tr><th>Días de retraso</th><th>Recargo sobre el flete</th><th>Ejemplo con $620.000</th></tr></thead>
+            <tbody>
+              <tr><td>0 días o antes</td><td>Sin recargo (0%)</td><td>$0</td></tr>
+              <tr><td>1 a 2 días</td><td>5% del flete</td><td>$31.000</td></tr>
+              <tr><td>3 a 5 días</td><td>10% del flete</td><td>$62.000</td></tr>
+              <tr><td>Más de 5 días</td><td>15% del flete + $50.000 fijo</td><td>$143.000</td></tr>
+            </tbody>
+          </table>
+          <div class="tip tip-g"><div class="tip-icon">📌</div><div>Este ejercicio conecta por primera vez PL/SQL con la base de datos real usando SELECT INTO. Es el concepto más importante de la Clase 1 y la base de todo lo que veremos en RA2 (cursores y procedimientos).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3.2 CÓDIGO -->
+    <div class="step-panel" id="t3-2">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">💻</div><div class="card-title">Código PL/SQL completo — Ejercicio 3</div></div>
+        <div class="card-body">
+          <div class="tip tip-g"><div class="tip-icon">✅</div><div>Este ejercicio requiere que el script de preparación del Ejercicio 1 ya haya sido ejecutado. Si no lo hiciste, ve a la pestaña <strong>Preparación BD</strong> del Ejercicio 1 y ejecútalo primero.</div></div>
+          <div class="code-wrap border-g">
+            <div class="code-top">
+              <span class="code-label">PL/SQL · Ejercicio 3 · SELECT INTO con JOIN — Pedidos TransCaribe</span>
+              <button class="copy-btn" onclick="copyBlock(this,'ej3')">Copiar código</button>
+            </div>
+            <div class="code-body" id="ej3"><span class="kw">SET</span> SERVEROUTPUT <span class="kw">ON</span>;
+
+<span class="cmt">-- ============================================================
+-- EJERCICIO 3: SELECT INTO — Consulta de pedido desde la BD
+-- Caso: Cálculo automático de recargo — TransCaribe S.A.S.
+-- REQ-01: Primera automatización del sistema de alertas
+-- ============================================================</span>
+<span class="kw">DECLARE</span>
+  <span class="cmt">-- %TYPE hereda el tipo exacto de la columna de la tabla
+  -- Si la columna cambia de tipo, la variable se adapta sola</span>
+  v_id_pedido       tc_pedidos.id_pedido<span class="yl">%TYPE</span>;
+  v_valor_flete     tc_pedidos.valor_flete<span class="yl">%TYPE</span>;
+  v_estado_pedido   tc_pedidos.estado_pedido<span class="yl">%TYPE</span>;
+  v_fecha_pactada   tc_pedidos.fecha_entrega_pactada<span class="yl">%TYPE</span>;
+  v_fecha_real      tc_pedidos.fecha_entrega_real<span class="yl">%TYPE</span>;
+
+  <span class="cmt">-- %TYPE puede usarse con columnas de cualquier tabla</span>
+  v_nombre_cliente  tc_clientes.nombre_empresa<span class="yl">%TYPE</span>;
+  v_nombre_conductor tc_conductores.nombre<span class="yl">%TYPE</span>;
+
+  <span class="cmt">-- Variables de cálculo (tipos explícitos)</span>
+  v_dias_retraso    <span class="tp">NUMBER</span>;
+  v_recargo         <span class="tp">NUMBER</span>(<span class="num">12</span>,<span class="num">2</span>) := <span class="num">0</span>;
+  v_porcentaje      <span class="tp">NUMBER</span>(<span class="num">5</span>,<span class="num">2</span>)  := <span class="num">0</span>;
+  v_mensaje         <span class="tp">VARCHAR2</span>(<span class="num">100</span>);
+
+  <span class="cmt">-- Constante: recargo fijo para demoras críticas</span>
+  c_recargo_fijo    <span class="kw">CONSTANT</span> <span class="tp">NUMBER</span> := <span class="num">50000</span>;
+
+  <span class="cmt">-- ID del pedido a consultar (cambiar para probar distintos)</span>
+  v_buscar_pedido   <span class="tp">NUMBER</span> := <span class="num">1002</span>;
+
+<span class="kw">BEGIN</span>
+  <span class="cmt">-- ── Paso 1: Traer datos del pedido desde la BD ───────────
+     SELECT INTO trae datos de UNA sola fila a las variables.
+     El número de columnas en SELECT debe ser igual al número
+     de variables en INTO, en el mismo orden exacto.          </span>
+  <span class="kw">SELECT</span>
+    p.id_pedido,
+    p.valor_flete,
+    p.estado_pedido,
+    p.fecha_entrega_pactada,
+    p.fecha_entrega_real,
+    c.nombre_empresa,
+    con.nombre
+  <span class="kw">INTO</span>
+    v_id_pedido,
+    v_valor_flete,
+    v_estado_pedido,
+    v_fecha_pactada,
+    v_fecha_real,
+    v_nombre_cliente,
+    v_nombre_conductor
+  <span class="kw">FROM</span>
+    tc_pedidos    p
+    <span class="kw">JOIN</span> tc_clientes   c   <span class="kw">ON</span> p.id_cliente  = c.id_cliente
+    <span class="kw">JOIN</span> tc_conductores con <span class="kw">ON</span> p.id_conductor = con.id_conductor
+  <span class="kw">WHERE</span>
+    p.id_pedido = v_buscar_pedido;
+
+  <span class="cmt">-- ── Paso 2: Calcular días de retraso ────────────────────
+     En Oracle: fecha - fecha = número de DÍAS (con decimales).
+     TRUNC() elimina la parte horaria para comparar solo días.  </span>
+  v_dias_retraso := <span class="fn">TRUNC</span>(v_fecha_real) - <span class="fn">TRUNC</span>(v_fecha_pactada);
+
+  <span class="cmt">-- ── Paso 3: Aplicar política de recargos con IF-ELSIF ───</span>
+  <span class="kw">IF</span> v_dias_retraso <= <span class="num">0</span> <span class="kw">THEN</span>
+    v_recargo    := <span class="num">0</span>;
+    v_porcentaje := <span class="num">0</span>;
+    v_mensaje    := <span class="str">'Entrega en tiempo. Sin recargo.'</span>;
+
+  <span class="kw">ELSIF</span> v_dias_retraso <span class="kw">BETWEEN</span> <span class="num">1</span> <span class="kw">AND</span> <span class="num">2</span> <span class="kw">THEN</span>
+    v_porcentaje := <span class="num">5</span>;
+    v_recargo    := v_valor_flete * (v_porcentaje / <span class="num">100</span>);
+    v_mensaje    := <span class="str">'Demora leve. Recargo 5%.'</span>;
+
+  <span class="kw">ELSIF</span> v_dias_retraso <span class="kw">BETWEEN</span> <span class="num">3</span> <span class="kw">AND</span> <span class="num">5</span> <span class="kw">THEN</span>
+    v_porcentaje := <span class="num">10</span>;
+    v_recargo    := v_valor_flete * (v_porcentaje / <span class="num">100</span>);
+    v_mensaje    := <span class="str">'Demora moderada. Recargo 10%.'</span>;
+
+  <span class="kw">ELSE</span>
+    v_porcentaje := <span class="num">15</span>;
+    v_recargo    := (v_valor_flete * (v_porcentaje / <span class="num">100</span>))
+                   + c_recargo_fijo;
+    v_mensaje    := <span class="str">'ALERTA: Demora crítica. Recargo 15% + $50.000.'</span>;
+
+  <span class="kw">END IF</span>;
+
+  <span class="cmt">-- ── Paso 4: Generar informe de alerta ────────────────────</span>
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╔══════════════════════════════════════════════╗'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'║  INFORME DE ALERTA — TRANSCARIBE S.A.S.      ║'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╠══════════════════════════════════════════════╣'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Pedido #    : '</span>  || v_id_pedido);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Cliente     : '</span>  || v_nombre_cliente);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Conductor   : '</span>  || v_nombre_conductor);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Estado      : '</span>  || v_estado_pedido);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Valor flete : $'</span> ||
+    <span class="fn">TO_CHAR</span>(v_valor_flete,<span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'F. pactada  : '</span>  ||
+    <span class="fn">TO_CHAR</span>(v_fecha_pactada,<span class="str">'DD/MM/YYYY'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'F. real     : '</span>  ||
+    <span class="fn">TO_CHAR</span>(v_fecha_real,<span class="str">'DD/MM/YYYY'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Días retraso: '</span>  || v_dias_retraso || <span class="str">' días'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'Porcentaje  : '</span>  || v_porcentaje   || <span class="str">'%'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'────────────────────────────────────────────'</span>);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'RECARGO     : $'</span> ||
+    <span class="fn">TO_CHAR</span>(v_recargo,<span class="str">'FM999,999,999'</span>));
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'DIAGNÓSTICO : '</span>  || v_mensaje);
+  <span class="fn">DBMS_OUTPUT</span>.PUT_LINE(<span class="str">'╚══════════════════════════════════════════════╝'</span>);
+
+<span class="kw">END</span>;
+/</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3.3 EXPLICACIÓN -->
+    <div class="step-panel" id="t3-3">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">🔍</div><div class="card-title">Explicación línea por línea — SELECT INTO y %TYPE</div></div>
+        <div class="card-body">
+          <div class="explain-list">
+            <div class="explain-item"><span class="ex-code ex-code-g">columna%TYPE</span><div class="ex-text"><strong>Hereda automáticamente el tipo exacto de la columna.</strong> <code>tc_pedidos.valor_flete%TYPE</code> mira la definición de <code>valor_flete</code> en la tabla y copia su tipo exacto. Ventaja clave: si el DBA cambia <code>NUMBER(12,2)</code> a <code>NUMBER(14,2)</code>, tu variable se adapta sola sin tocar el código PL/SQL. Es buena práctica siempre que la variable vaya a almacenar datos de una tabla.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">SELECT ... INTO</span><div class="ex-text"><strong>La instrucción que conecta SQL con PL/SQL.</strong> Tiene tres reglas de oro: (1) debe retornar <strong>exactamente 1 fila</strong> — si retorna 0 lanza ORA-01403, si retorna más de 1 lanza ORA-01422; (2) el número de columnas en SELECT debe ser igual al número de variables en INTO; (3) el orden es estricto: columna 1 va a variable 1, columna 2 a variable 2, etc.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">JOIN en SELECT INTO</span><div class="ex-text"><strong>Puedes hacer todos los JOINs que necesites dentro de un SELECT INTO.</strong> PL/SQL entiende SQL completo. Aquí hacemos dos JOINs: uno con tc_clientes para traer el nombre del cliente, y otro con tc_conductores para el nombre del conductor. El resultado sigue siendo una sola fila.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">TRUNC(fecha)</span><div class="ex-text"><strong>Elimina la componente horaria de una fecha.</strong> <code>SYSDATE</code> incluye horas, minutos y segundos. Al restar fechas sin TRUNC podrías obtener 1.87 días en lugar de 2 días. <code>TRUNC(v_fecha_real) - TRUNC(v_fecha_pactada)</code> compara solo las fechas, ignorando la hora del día.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">IF v &lt;= 0 THEN</span><div class="ex-text"><strong>Primera rama del condicional.</strong> Cubre el caso en que <code>v_dias_retraso</code> sea negativo (entrega anticipada) o cero (exactamente a tiempo). El operador <code>&lt;=</code> (menor o igual) cubre ambos casos en una sola condición.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">BETWEEN 1 AND 2</span><div class="ex-text"><strong>Operador de rango inclusivo.</strong> <code>v_dias_retraso BETWEEN 1 AND 2</code> es equivalente a <code>v_dias_retraso >= 1 AND v_dias_retraso &lt;= 2</code>. BETWEEN incluye los límites. Es más legible y menos propenso a errores que escribir dos comparaciones.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">ELSE (sin condición)</span><div class="ex-text"><strong>Captura todos los casos que no cubrieron los ELSIF anteriores.</strong> Si llegamos al ELSE, sabemos que <code>v_dias_retraso > 5</code> porque las ramas anteriores cubrieron ≤0, 1-2 y 3-5. El ELSE es el "de lo contrario" — no necesita condición porque su condición está implícita.</div></div>
+            <div class="explain-item"><span class="ex-code ex-code-g">c_recargo_fijo</span><div class="ex-text"><strong>Constante para el recargo fijo de demoras críticas ($50.000).</strong> Al definirla como CONSTANT, si la empresa cambia la tarifa fija de $50.000 a $75.000 por decisión gerencial, solo cambias el valor en la línea de declaración y todos los cálculos que la usen se actualizan automáticamente.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3.4 SALIDA -->
+    <div class="step-panel" id="t3-4">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">▶</div><div class="card-title">Salida esperada — 3 escenarios para verificar</div></div>
+        <div class="card-body">
+          <p style="font-size:13.5px;color:var(--dgray);margin-bottom:.85rem;">Cambia el valor de <code>v_buscar_pedido</code> a <strong>1001, 1002 y 1003</strong> y verifica que el recargo calculado coincida exactamente con la tabla de política.</p>
+
+          <div class="output-wrap">
+            <div class="output-top"><span class="output-top-label">▶ PEDIDO 1002 — 2 días de retraso → 5% recargo</span></div>
+            <div class="output-body">╔══════════════════════════════════════════════╗
+║  INFORME DE ALERTA — TRANSCARIBE S.A.S.      ║
+╠══════════════════════════════════════════════╣
+Pedido #    : 1002
+Cliente     : Droguería Colsubsidio
+Conductor   : Luis Hernández Díaz
+Estado      : DEMORADO
+Valor flete : $620,000
+F. pactada  : 01/06/2026
+F. real     : 03/06/2026
+Días retraso: 2 días
+Porcentaje  : 5%
+────────────────────────────────────────────
+RECARGO     : $31,000
+DIAGNÓSTICO : Demora leve. Recargo 5%.
+╚══════════════════════════════════════════════╝</div>
+          </div>
+
+          <div class="output-wrap" style="margin-top:.85rem">
+            <div class="output-top"><span class="output-top-label">▶ PEDIDO 1003 — 7 días de retraso → 15% + $50.000</span></div>
+            <div class="output-body">Días retraso: 7 días
+Porcentaje  : 15%
+────────────────────────────────────────────
+RECARGO     : $192,500
+DIAGNÓSTICO : ALERTA: Demora crítica. Recargo 15% + $50.000.</div>
+          </div>
+
+          <div class="challenge">
+            <div class="challenge-tag">🎯 RETO HTI — TAREA PARA CASA</div>
+            <h4>Extender la regla de negocio para clientes FARMACÉUTICO</h4>
+            <p>El Ing. Parra informa que los clientes del sector <strong>FARMACÉUTICO</strong> (como Droguería Colsubsidio) tienen recargo <strong>duplicado</strong> por tratarse de productos de urgencia médica. Modifica el bloque del Ejercicio 3 para:</p>
+            <div class="challenge-tasks">
+              <div class="ch-task"><div class="ch-num">1</div><div class="ch-text">Agregar al SELECT INTO la columna <strong>categoria</strong> de tc_clientes usando una variable <code>v_categoria_cliente tc_clientes.categoria%TYPE</code>.</div></div>
+              <div class="ch-task"><div class="ch-num">2</div><div class="ch-text">Después del bloque IF-ELSIF que calcula el recargo base, agregar un <strong>IF anidado</strong>: si <code>v_categoria_cliente = 'FARMACEUTICO'</code> entonces <code>v_recargo := v_recargo * 2</code>.</div></div>
+              <div class="ch-task"><div class="ch-num">3</div><div class="ch-text">Actualizar el mensaje de diagnóstico para reflejar el multiplicador: concatenar <code>' (×2 — categoría farmacéutica)'</code> al mensaje cuando aplique.</div></div>
+              <div class="ch-task"><div class="ch-num">4</div><div class="ch-text">Probar con los 3 pedidos: el 1002 (Droguería Colsubsidio, FARMACÉUTICO) debe mostrar recargo <strong>$62.000</strong>; los otros no deben cambiar.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3.5 ERRORES -->
+    <div class="step-panel" id="t3-5">
+      <div class="card">
+        <div class="card-header"><div class="card-icon">⚠️</div><div class="card-title">Errores comunes en SELECT INTO — Causa y solución</div></div>
+        <div class="card-body">
+          <table class="data-table" style="font-size:12.5px">
+            <thead><tr><th style="width:28%">Error Oracle</th><th style="width:30%">¿Qué lo causa?</th><th>¿Cómo corregirlo?</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#C0392B">ORA-01403:<br>no data found</strong></td>
+                <td>El WHERE no encontró ninguna fila. El pedido que buscas no existe en la tabla.</td>
+                <td style="color:var(--iub-green);font-weight:600">Verificar que el ID del pedido exista con <code>SELECT * FROM tc_pedidos</code>. En RA2 aprenderemos a manejarlo con EXCEPTION WHEN NO_DATA_FOUND.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#C0392B">ORA-01422:<br>exact fetch returns more than requested number of rows</strong></td>
+                <td>El WHERE retornó más de 1 fila. SELECT INTO espera exactamente una.</td>
+                <td style="color:var(--iub-green);font-weight:600">Agregar una condición más restrictiva en el WHERE para asegurar que solo retorne 1 fila, o usar <code>ROWNUM = 1</code> si se espera múltiples.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#C0392B">PLS-00049:<br>bad bind variable</strong></td>
+                <td>La variable en el INTO no existe o tiene un error de nombre.</td>
+                <td style="color:var(--iub-green);font-weight:600">Verificar que el nombre de la variable en INTO coincida exactamente con la declarada en DECLARE, incluyendo mayúsculas.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#C0392B">PLS-00394:<br>wrong number of values in the INTO list</strong></td>
+                <td>El número de columnas en SELECT no coincide con el número de variables en INTO.</td>
+                <td style="color:var(--iub-green);font-weight:600">Contar las columnas del SELECT y las variables del INTO: deben ser exactamente el mismo número en el mismo orden.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#C0392B">ORA-00942:<br>table or view does not exist</strong></td>
+                <td>La tabla tc_pedidos o tc_clientes no existe en tu sesión.</td>
+                <td style="color:var(--iub-green);font-weight:600">Ejecutar el script de preparación del Ejercicio 1 (pestaña "Preparación BD") antes de ejecutar este bloque.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tip tip-g" style="margin-top:.85rem"><div class="tip-icon">💡</div><div>El error más frecuente de todos es <strong>ORA-01403</strong>. Antes de ejecutar el bloque del Ejercicio 3, ejecuta siempre: <code>SELECT * FROM tc_pedidos;</code> para confirmar que los 3 pedidos de prueba existen en la tabla.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ex3 -->
+
+</main>
+
+<script>
+// ── SCROLL PROGRESS ──────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('pbar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+
+// ── EXERCISE NAV ──────────────────────────────────────────
+function showEx(n,el){
+  document.querySelectorAll('.ex-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p=>p.className=p.className.replace(/active-\d/,''));
+  document.getElementById('ex'+n).classList.add('active');
+  el.classList.add('active-'+n);
+  // Update tracker
+  ['td1','td2','td3','td4'].forEach((id,i)=>{
+    const d=document.getElementById(id);
+    if(i<n-1){ d.className='track-dot done'; }
+    else if(i===n-1){ d.className='track-dot active'; }
+    else { d.className='track-dot'; }
+  });
+  window.scrollTo({top:document.querySelector('.nav-pills').offsetTop-80,behavior:'smooth'});
+}
+
+// ── INNER TABS ────────────────────────────────────────────
+function showTab(ex,tab,el){
+  const tabs=document.getElementById('tabs'+ex);
+  const items=tabs.querySelectorAll('.step-item');
+  items.forEach(i=>i.className='step-item');
+  el.classList.add('active-step-'+ex);
+
+  // Hide all panels for this exercise
+  for(let i=1;i<=6;i++){
+    const p=document.getElementById('t'+ex+'-'+i);
+    if(p) p.classList.remove('active');
+  }
+  const target=document.getElementById('t'+ex+'-'+tab);
+  if(target) target.classList.add('active');
+}
+
+// ── COPY CODE ─────────────────────────────────────────────
+function copyBlock(btn,id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  // Get innerText but clean up HTML entities for plain text copy
+  let text=el.innerText||el.textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.textContent;
+    btn.textContent='✓ Copiado';
+    setTimeout(()=>btn.textContent=orig,1800);
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
